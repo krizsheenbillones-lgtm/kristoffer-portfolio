@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kristoffer Claude Jorbina — Virtual Assistant Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --accent-light: #ff6b6b;
+            --text: #f1f1f1;
+            --text-muted: #a0a0a0;
+            --card-bg: rgba(255,255,255,0.03);
+            --border: rgba(255,255,255,0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(233,69,96,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(22,33,62,0.5) 0%, transparent 50%),
+                var(--primary);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 40px,
+                rgba(255,255,255,0.01) 40px,
+                rgba(255,255,255,0.01) 41px
+            );
+            animation: scrollGrid 20s linear infinite;
+        }
+
+        @keyframes scrollGrid {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-40px); }
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            background: rgba(26,26,46,0.8);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 5% 4rem;
+            position: relative;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            width: 100%;
+            align-items: center;
+        }
+
+        .hero-text {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(233,69,96,0.15);
+            color: var(--accent-light);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(233,69,96,0.2);
+        }
+
+        .hero-badge i {
+            font-size: 0.7rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .hero-desc {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 500px;
+            line-height: 1.8;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 4px 20px rgba(233,69,96,0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(233,69,96,0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(233,69,96,0.3);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .orbit-ring {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border: 1px dashed rgba(233,69,96,0.2);
+            border-radius: 50%;
+            animation: spin 30s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .orbit-dot {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .orbit-dot:nth-child(1) { top: -5px; left: 50%; transform: translateX(-50%); }
+        .orbit-dot:nth-child(2) { bottom: -5px; left: 50%; transform: translateX(-50%); }
+        .orbit-dot:nth-child(3) { left: -5px; top: 50%; transform: translateY(-50%); }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            padding: 3rem 5%;
+            background: rgba(255,255,255,0.02);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        section {
+            padding: 6rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .skill-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(233,69,96,0.3);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .skill-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(233,69,96,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .skill-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .skill-tag {
+            background: rgba(255,255,255,0.05);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent), transparent);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 3rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 0 3px rgba(233,69,96,0.3);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .timeline-company {
+            color: var(--accent);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .timeline-date {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            background: rgba(255,255,255,0.05);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+        }
+
+        .timeline-desc {
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            line-height: 1.8;
+        }
+
+        .timeline-achievements {
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .achievement {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .achievement i {
+            color: var(--accent);
+            margin-top: 0.2rem;
+            font-size: 0.8rem;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .tool-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .tool-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .tool-item i {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .tool-item span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, rgba(233,69,96,0.05), rgba(22,33,62,0.3));
+            border-radius: 24px;
+            padding: 4rem;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .contact-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-section p {
+            color: var(--text-muted);
+            max-width: 500px;
+            margin: 0 auto 2rem;
+        }
+
+        .contact-grid {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            border-color: var(--accent);
+            color: var(--text);
+            transform: translateY(-2px);
+        }
+
+        .contact-item i {
+            color: var(--accent);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 900px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-desc {
+                margin: 0 auto 2rem;
+            }
+
+            .hero-cta {
+                justify-content: center;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .hero-image img {
+                width: 220px;
+                height: 220px;
+            }
+
+            .orbit-ring {
+                width: 280px;
+                height: 280px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .stats-bar {
+                gap: 2rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .contact-section {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <nav>
+        <div class="logo">KCJ.</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#tools">Tools</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="about">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <i class="fas fa-circle"></i>
+                    Available for Remote Work
+                </div>
+                <h1>Kristoffer Claude <span>Jorbina</span></h1>
+                <p class="hero-subtitle">Virtual Assistant & Operations Analyst</p>
+                <p class="hero-desc">
+                    Results-driven and highly organized Virtual Assistant with over 6 years of remote experience across customer support, social media analysis, and back-office operations. Proven track record of maintaining 100% quality scores in highly sensitive data and financial environments.
+                </p>
+                <div class="hero-cta">
+                    <a href="#contact" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i>
+                        Get In Touch
+                    </a>
+                    <a href="#experience" class="btn btn-secondary">
+                        <i class="fas fa-briefcase"></i>
+                        View Experience
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="orbit-ring">
+                    <div class="orbit-dot"></div>
+                    <div class="orbit-dot"></div>
+                    <div class="orbit-dot"></div>
+                </div>
+                <img src="https://i.imgur.com/JRdxDkH.png" alt="Kristoffer Claude Jorbina" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face'">
+            </div>
+        </div>
+    </section>
+
+    <div class="stats-bar">
+        <div class="stat-item">
+            <span class="stat-number">6+</span>
+            <span class="stat-label">Years Remote</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Quality Score</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">5x</span>
+            <span class="stat-label">Top Performer</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">0</span>
+            <span class="stat-label">Compliance Failures</span>
+        </div>
+    </div>
+
+    <section id="skills">
+        <div class="section-header reveal">
+            <p class="section-tag">What I Do</p>
+            <h2 class="section-title">Core Competencies</h2>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card reveal">
+                <div class="skill-icon"><i class="fas fa-envelope-open-text"></i></div>
+                <h3>Administrative Support</h3>
+                <p>Inbox & Email Management, Document Formatting, File Organization, and Data Entry with meticulous attention to detail.</p>
+                <div class="skill-tags">
+                    <span class="skill-tag">Email Management</span>
+                    <span class="skill-tag">Document Formatting</span>
+                    <span class="skill-tag">Data Entry</span>
+                </div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Operations & Analysis</h3>
+                <p>CRM System Maintenance, Back-Office Workflows, Lead Tracking, and Data Auditing for streamlined operations.</p>
+                <div class="skill-tags">
+                    <span class="skill-tag">CRM</span>
+                    <span class="skill-tag">Workflows</span>
+                    <span class="skill-tag">Data Auditing</span>
+                </div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon"><i class="fas fa-cloud"></i></div>
+                <h3>Digital Tools & Infrastructure</h3>
+                <p>Cloud-Based Remote Desktops, Multi-Line Phone Routing, and Tech Troubleshooting for seamless remote work.</p>
+                <div class="skill-tags">
+                    <span class="skill-tag">Remote Desktop</span>
+                    <span class="skill-tag">Phone Routing</span>
+                    <span class="skill-tag">Tech Support</span>
+                </div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon"><i class="fas fa-user-check"></i></div>
+                <h3>Soft Skills</h3>
+                <p>Remote Autonomy, High Attention to Detail, Proactive Problem Solving, and Time Management excellence.</p>
+                <div class="skill-tags">
+                    <span class="skill-tag">Remote Work</span>
+                    <span class="skill-tag">Problem Solving</span>
+                    <span class="skill-tag">Time Management</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="section-header reveal">
+            <p class="section-tag">Career Path</p>
+            <h2 class="section-title">Work Experience</h2>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="timeline-header">
+                    <div>
+                        <div class="timeline-title">Social Media Analyst</div>
+                        <div class="timeline-company">Pexly — Remote</div>
+                    </div>
+                    <span class="timeline-date">Apr 2023 – May 2026</span>
+                </div>
+                <p class="timeline-desc">
+                    Monitored and audited digital engagement metrics and workplace-relevant risks across client platforms to preserve brand safety and advance mission targets.
+                </p>
+                <div class="timeline-achievements">
+                    <div class="achievement">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Maintained consistent high-tier performance ranking within a fast-paced team environment</span>
+                    </div>
+                    <div class="achievement">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Proactively provided workflow updates to distributed stakeholders</span>
+                    </div>
+                    <div class="achievement">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Compiled detailed data reports utilizing cloud-based spreadsheets for executive-level review</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-header">
+                    <div>
+                        <div class="timeline-title">Back Office Analyst</div>
+                        <div class="timeline-company">Ubiquity</div>
+                    </div>
+                    <span class="timeline-date">Apr 2021 – Aug 2022</span>
+                </div>
+                <p class="timeline-desc">
+                    Managed precision data processing for a sensitive financial account, executing complex workflows with zero compliance failures or "Auto-Fail" incidents.
+                </p>
+                <div class="timeline-achievements">
+                    <div class="achievement">
+                        <i class="fas fa-trophy"></i>
+                        <span>Recognized 5 times consecutively as a Top Performing Agent for achieving a perfect 100% score on end-of-month client quality scorecards</span>
+                    </div>
+                    <div class="achievement">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Optimized back-office file structures and transaction logs to maintain confidentiality</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-header">
+                    <div>
+                        <div class="timeline-title">Chat Agent</div>
+                        <div class="timeline-company">Concentrix — Remote</div>
+                    </div>
+                    <span class="timeline-date">Jan 2020 – Aug 2020</span>
+                </div>
+                <p class="timeline-desc">
+                    Delivered real-time text support to customers globally, managing multiple simultaneous chats without compromising attention to detail or resolution times.
+                </p>
+                <div class="timeline-achievements">
+                    <div class="achievement">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Demonstrated perfect schedule adherence and autonomy in a fully remote environment</span>
+                    </div>
+                    <div class="achievement">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Leveraged CRM databases to log client interactions and route escalation tickets</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-header">
+                    <div>
+                        <div class="timeline-title">Customer Service Representative</div>
+                        <div class="timeline-company">Panasiatic Solutions</div>
+                    </div>
+                    <span class="timeline-date">Apr 2019 – Nov 2019</span>
+                </div>
+                <p class="timeline-desc">
+                    Handled high-volume inbound client inquiries, earning the "Top Agent" distinction through exceptional verbal and written communication.
+                </p>
+                <div class="timeline-achievements">
+                    <div class="achievement">
+                        <i class="fas fa-award"></i>
+                        <span>Awarded 100% Quality Score on the end-of-month customer satisfaction survey scorecard</span>
+                    </div>
+                    <div class="achievement">
+                        <i class="fas fa-star"></i>
+                        <span>Earned "Top Agent" distinction for outstanding performance</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-header reveal">
+            <p class="section-tag">Academic Background</p>
+            <h2 class="section-title">Education</h2>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card reveal" style="max-width: 600px; margin: 0 auto;">
+                <div class="skill-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h3>Technological University of the Philippines Visayas</h3>
+                <p style="color: var(--accent); font-weight: 500; margin-bottom: 0.5rem;">B.S. Engineering Technology — Major in Electronics</p>
+                <p style="color: var(--text-muted);">August 2019 – July 2024</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="tools">
+        <div class="section-header reveal">
+            <p class="section-tag">Tech Stack</p>
+            <h2 class="section-title">Tools & Software</h2>
+        </div>
+        <div class="tools-grid">
+            <div class="tool-item reveal">
+                <i class="fab fa-salesforce"></i>
+                <span>Salesforce</span>
+            </div>
+            <div class="tool-item reveal">
+                <i class="fas fa-database"></i>
+                <span>Zoho CRM</span>
+            </div>
+            <div class="tool-item reveal">
+                <i class="fas fa-file-alt"></i>
+                <span>EZlynx</span>
+            </div>
+            <div class="tool-item reveal">
+                <i class="fab fa-microsoft"></i>
+                <span>Microsoft 365</span>
+            </div>
+            <div class="tool-item reveal">
+                <i class="fab fa-microsoft"></i>
+                <span>Teams</span>
+            </div>
+            <div class="tool-item reveal">
+                <i class="fas fa-phone"></i>
+                <span>Avaya</span>
+            </div>
+            <div class="tool-item reveal">
+                <i class="fab fa-slack"></i>
+                <span>Slack</span>
+            </div>
+            <div class="tool-item reveal">
+                <i class="fas fa-video"></i>
+                <span>Zoom</span>
+            </div>
+            <div class="tool-item reveal">
+                <i class="fab fa-skype"></i>
+                <span>Skype</span>
+            </div>
+            <div class="tool-item reveal">
+                <i class="fas fa-cloud"></i>
+                <span>OneDrive</span>
+            </div>
+            <div class="tool-item reveal">
+                <i class="fas fa-desktop"></i>
+                <span>Remote Desktop</span>
+            </div>
+            <div class="tool-item reveal">
+                <i class="fas fa-file-excel"></i>
+                <span>Excel / Sheets</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-section reveal">
+            <h2>Let's Work Together</h2>
+            <p>I'm currently available for remote virtual assistant and operations analyst roles. If you're looking for a detail-oriented professional with a proven track record, let's connect.</p>
+            <a href="mailto:krizsheen.billones@gmail.com" class="btn btn-primary" style="margin-bottom: 2rem;">
+                <i class="fas fa-envelope"></i>
+                Send an Email
+            </a>
+            <div class="contact-grid">
+                <a href="tel:+639668527591" class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+63 966 852 7591</span>
+                </a>
+                <a href="mailto:krizsheen.billones@gmail.com" class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>krizsheen.billones@gmail.com</span>
+                </a>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Bacolod City, Negros Occidental 6100</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Kristoffer Claude Jorbina. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(26,26,46,0.95)';
+            } else {
+                nav.style.background = 'rgba(26,26,46,0.8)';
+            }
+        });
+    </script>
+</body>
+</html>
